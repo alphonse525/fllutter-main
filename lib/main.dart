@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'screens/welcome_screen.dart';
-import 'service/weather_service.dart';
 import 'utils/theme.dart';
 
 void main() {
