@@ -5,6 +5,7 @@ import '../service/weather_service.dart';
 import '../models/weather_model.dart';
 import '../utils/constants.dart';
 import '../main.dart';
+import 'error_screen.dart';
 import 'results_screen.dart';
 import 'welcome_screen.dart';
 import 'detail_screen.dart';
@@ -23,7 +24,6 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
   final WeatherService _weatherService = WeatherService();
   Timer? _messageTimer;
   Timer? _progressTimer;
-  bool _hasError = false;
   bool _showResults = false;
   late AnimationController _explosionController;
   late Animation<double> _scaleAnimation;
@@ -96,7 +96,14 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
               });
             }
           }).catchError((e) {
-            print('Erreur pour ${city['name']}: $e');
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ErrorScreen(
+                  message: "Impossible de récupérer les données météo.",
+                ),
+              ),
+            );
           });
         }
       }
@@ -121,87 +128,19 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
       }
     } catch (e) {
       if (mounted) {
-        setState(() {
-          _hasError = true;
-        });
-        _showErrorDialog();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ErrorScreen(
+              message: "Impossible de récupérer les données météo.",
+            ),
+          ),
+        );
       }
     }
   }
 
-  void _showErrorDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Row(
-          children: const [
-            Icon(Icons.error_outline, color: Colors.red, size: 32),
-            SizedBox(width: 10),
-            Text('❌ Erreur de connexion'),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
-            Text(
-              'Impossible de récupérer les données météo.',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-            ),
-            SizedBox(height: 10),
-            Text(
-              '🔌 Vérifications possibles :',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-            SizedBox(height: 8),
-            Text('• Vérifiez votre connexion internet'),
-            Text('• Assurez-vous que l\'API est accessible'),
-            Text('• Réessayez dans quelques instants'),
-          ],
-        ),
-        actions: [
-          TextButton.icon(
-            onPressed: () {
-              Navigator.pop(context);
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (context) => const WelcomeScreen()),
-                    (route) => false,
-              );
-            },
-            icon: const Icon(Icons.home),
-            label: const Text('Retour Accueil'),
-            style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFF95a5a6),
-            ),
-          ),
-          ElevatedButton.icon(
-            onPressed: () {
-              Navigator.pop(context);
-              setState(() {
-                _progress = 0.0;
-                _weatherData = [];
-                _hasError = false;
-                _showResults = false;
-              });
-              _startLoading();
-            },
-            icon: const Icon(Icons.refresh),
-            label: const Text('Réessayer 🔄'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF3498db),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -251,25 +190,46 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: Colors.black.withValues(alpha :0.1),
                         blurRadius: 15,
                         offset: const Offset(0, 4),
                       ),
                     ],
                   ),
-                  child: Row(
+                  child:Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      _buildNavButton(context, Icons.home, false, () {
-                        Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(builder: (context) => const WelcomeScreen()),
-                              (route) => false,
-                        );
-                      }),
-                      _buildNavButton(context, Icons.bar_chart, true, () {}),
-                      _buildNavButton(context, Icons.public, false, () {}),
-                      _buildNavButton(context, Icons.location_on, false, () {}),
+                      Expanded(child: _buildNavButton(context, Icons.home, true, () {})),
+                      Expanded(
+                        child: _buildNavButton(context,Icons.bar_chart, false, () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoadingScreen(),
+                            ),
+                          );
+                        }),
+                      ),
+                      Expanded(
+                        child: _buildNavButton(context,Icons.public, false, () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoadingScreen(),
+                            ),
+                          );
+                        }),
+                      ),
+                      Expanded(
+                        child: _buildNavButton(context,Icons.location_on, false, () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoadingScreen(),
+                            ),
+                          );
+                        }),
+                      ),
                       _buildThemeButton(context, themeProvider),
                     ],
                   ),
@@ -342,7 +302,7 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
                 borderRadius: BorderRadius.circular(30),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF3498db).withOpacity(0.5),
+                    color: const Color(0xFF3498db).withValues(alpha :0.5),
                     blurRadius: 20,
                     spreadRadius: 3,
                   ),
@@ -376,7 +336,7 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(alpha: .1),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -399,7 +359,7 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
                   boxShadow: _progress > 0.5
                       ? [
                     BoxShadow(
-                      color: const Color(0xFF3498db).withOpacity(0.5),
+                      color: const Color(0xFF3498db).withValues(alpha: .5),
                       blurRadius: 15,
                       spreadRadius: 2,
                     ),
@@ -460,7 +420,7 @@ class _LoadingScreenState extends State<LoadingScreen> with TickerProviderStateM
                 borderRadius: BorderRadius.circular(15),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withValues(alpha :0.1),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),

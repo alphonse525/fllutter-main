@@ -2,7 +2,7 @@ class AppConstants {
   // API Configuration
   static const String openWeatherApiKey = 'de461215be5405f7bc2f9e5bbfa2f480';
   static const String openWeatherBaseUrl = 'https://api.openweathermap.org/data/2.5';
-
+//de461215be5405f7bc2f9e5bbfa2f480
   // Cities to fetch weather for
   static const List<Map<String, dynamic>> cities = [
     {

@@ -9,7 +9,7 @@ import '../main.dart';
 class ResultsScreen extends StatelessWidget {
   final List<WeatherModel> weatherData;
 
-  const ResultsScreen({Key? key, required this.weatherData}) : super(key: key);
+  const ResultsScreen({super.key, required this.weatherData});
 
   void _showSettingsDialog(BuildContext context) {
     showDialog(
@@ -36,7 +36,7 @@ class ResultsScreen extends StatelessWidget {
                       onChanged: (value) {
                         themeProvider.toggleTheme();
                       },
-                      activeColor: const Color(0xFF3498db),
+                      activeThumbColor: const Color(0xFF3498db),
                     );
                   },
                 ),
@@ -48,7 +48,7 @@ class ResultsScreen extends StatelessWidget {
                 trailing: Switch(
                   value: true,
                   onChanged: (value) {},
-                  activeColor: const Color(0xFF3498db),
+                  activeThumbColor: const Color(0xFF3498db),
                 ),
               ),
               const Divider(),
@@ -58,7 +58,7 @@ class ResultsScreen extends StatelessWidget {
                 trailing: Switch(
                   value: false,
                   onChanged: (value) {},
-                  activeColor: const Color(0xFF3498db),
+                  activeThumbColor: const Color(0xFF3498db),
                 ),
               ),
             ],
@@ -276,11 +276,11 @@ class _WeatherCard extends StatelessWidget {
   final VoidCallback onTap;
 
   const _WeatherCard({
-    Key? key,
+    super.key,
     required this.weather,
     required this.flag,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'loading_screen.dart';
-import '../utils/constants.dart';
 import '../main.dart';
 
 class WelcomeScreen extends StatefulWidget {
-  const WelcomeScreen({Key? key}) : super(key: key);
+  const WelcomeScreen({super.key});
 
   @override
   State<WelcomeScreen> createState() => _WelcomeScreenState();
@@ -372,7 +371,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           boxShadow: isActive
               ? [
             BoxShadow(
-              color: const Color(0xFF3498db).withOpacity(0.4),
+              color: const Color(0xFF3498db).withValues(alpha:0.4),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -423,31 +422,4 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     );
   }
 
-  Widget _buildFeature(BuildContext context, String emoji, String text) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Text(emoji, style: const TextStyle(fontSize: 28)),
-          const SizedBox(width: 15),
-          Text(
-            text,
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-        ],
-      ),
-    );
-  }
 }

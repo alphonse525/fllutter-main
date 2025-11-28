@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import '../service/weather_api_client.dart';
 import '../models/weather_model.dart';
 import '../utils/constants.dart';
@@ -54,7 +55,7 @@ class WeatherService {
 
         weatherList.add(weather);
       } catch (e) {
-        print("Erreur pour ${city['name']}: $e");
+        AlertDialog(semanticLabel: "Erreur pour ${city['name']}: $e");
       }
     }
 

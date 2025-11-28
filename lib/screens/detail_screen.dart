@@ -13,10 +13,10 @@ class DetailScreen extends StatefulWidget {
   final String flag;
 
   const DetailScreen({
-    Key? key,
+    super.key,
     required this.weather,
     required this.flag,
-  }) : super(key: key);
+  });
 
   @override
   State<DetailScreen> createState() => _DetailScreenState();
@@ -109,7 +109,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(alpha: .1),
                       blurRadius: 15,
                       offset: const Offset(0, 4),
                     ),
@@ -418,7 +418,7 @@ class _DetailScreenState extends State<DetailScreen> {
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: .1),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
